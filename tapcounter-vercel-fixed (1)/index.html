@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#06131f">
+  <title>Tap Counter Live</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="tapSurface" class="tap-surface">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <span class="overline">LIVE CLICK TRACKER</span>
+          <h1>Tap Counter</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button data-control id="historyToggle" class="history-toggle" type="button" aria-expanded="false">Saved counts <span id="historyBadge">0</span></button>
+        <div class="saved-pill"><span class="saved-dot"></span> Saved locally</div>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Tap counter">
+      <p class="hint"><span class="tap-icon">✦</span> Tap or click anywhere to count</p>
+      <div class="count-wrap">
+        <span class="count-label">TOTAL TAPS</span>
+        <output id="count" class="count" aria-live="polite">0</output>
+      </div>
+      <p id="subtext" class="subtext">Your counter is ready</p>
+    </section>
+
+    <div id="latestMarker" class="latest-marker" aria-live="polite" aria-atomic="true">
+      <span class="marker-plus">+1</span>
+      <span id="markerTime" class="marker-time">Waiting for a tap</span>
+    </div>
+    <div id="ripple" class="ripple" aria-hidden="true"></div>
+
+    <section id="historyPanel" class="history-panel" aria-label="Saved counts history" aria-hidden="true">
+      <div class="history-head">
+        <div>
+          <span class="count-label">BEFORE EACH RESET</span>
+          <h2>Saved counts</h2>
+        </div>
+        <button data-control id="historyClose" class="history-close" type="button" aria-label="Close saved counts">×</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-history">No saved counts yet.</p>
+      </div>
+      <button data-control id="clearHistory" class="clear-history" type="button">Delete all saved counts</button>
+    </section>
+
+    <footer class="controls" aria-label="Counter controls">
+      <button data-control id="subtract" class="control add" type="button" aria-label="Subtract one">−</button>
+      <button data-control id="reset" class="control ghost reset" type="button">Reset</button>
+      <button data-control id="add" class="control add" type="button" aria-label="Add one">＋</button>
+    </footer>
+
+    <p class="tip">Every new tap replaces the previous marker with its location and time.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
